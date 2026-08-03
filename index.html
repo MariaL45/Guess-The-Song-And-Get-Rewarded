@@ -69,27 +69,29 @@
     <!-- ===================== VINYL PLAYER ===================== -->
     <section class="player" aria-label="Song player">
 
-      <div class="tonearm" id="tonearm" aria-hidden="true">
-        <div class="tonearm-body">
-          <div class="tonearm-head"></div>
-        </div>
-        <div class="tonearm-base"></div>
-      </div>
+      <div class="vinyl-wrap">
+  <div class="tonearm" id="tonearm" aria-hidden="true">
+    <div class="tonearm-body">
+      <div class="tonearm-head"></div>
+    </div>
+    <div class="tonearm-base"></div>
+  </div>
 
-      <button class="vinyl" id="vinyl-btn" type="button" aria-label="Play a random song">
-        <span class="vinyl-disc" id="vinyl-disc">
-          <span class="vinyl-groove g1"></span>
-          <span class="vinyl-groove g2"></span>
-          <span class="vinyl-groove g3"></span>
-          <span class="vinyl-groove g4"></span>
-          <span class="vinyl-label">
-            <svg viewBox="0 0 24 24" class="vinyl-note" aria-hidden="true">
-              <path fill="currentColor" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
-            </svg>
-          </span>
-        </span>
-        <span class="vinyl-shine"></span>
-      </button>
+  <button class="vinyl" id="vinyl-btn" type="button" aria-label="Play a random song">
+    <span class="vinyl-disc" id="vinyl-disc">
+      <span class="vinyl-groove g1"></span>
+      <span class="vinyl-groove g2"></span>
+      <span class="vinyl-groove g3"></span>
+      <span class="vinyl-groove g4"></span>
+      <span class="vinyl-label">
+        <svg viewBox="0 0 24 24" class="vinyl-note" aria-hidden="true">
+          <path fill="currentColor" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </span>
+    </span>
+    <span class="vinyl-shine"></span>
+  </button>
+</div>
 
       <!-- Primary call-to-action. Only active on the idle screen. -->
       <button class="cta-btn" id="cta-btn" type="button">Spin The Record</button>
