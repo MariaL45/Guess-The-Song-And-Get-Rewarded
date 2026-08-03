@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>Guess The Song — Music Guessing Game</title>
+  <meta name="description" content="Press the vinyl, listen to a clip, guess the song. A premium music guessing game for live events." />
+
+  <!-- 100% offline: no external fonts/CDNs. Typography uses a tuned
+       system-font stack (see --font-display / --font-body in style.css)
+       so the game never needs a network request to render correctly. -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- PWA: lets this be "installed" as an offline app (see manifest.json) -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3f7f97" />
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+</head>
+<body>
+
+  <!-- Ambient background layer (uses the supplied palette illustration) -->
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- Floating music-note decorations (pure CSS/SVG, purely decorative) -->
+  <div class="floaters" aria-hidden="true">
+    <span class="floater f1">♪</span>
+    <span class="floater f2">♫</span>
+    <span class="floater f3">♪</span>
+    <span class="floater f4">♫</span>
+    <span class="floater f5">♪</span>
+  </div>
+
+  <!-- Confetti canvas, sits above everything, ignores pointer events -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== FULL-SCREEN CELEBRATION ===================== -->
+  <!-- Shown only on a correct answer. Darkened/blurred backdrop + big
+       centered message + confetti raining above it. Auto-dismisses. -->
+  <div class="celebration-overlay" id="celebration-overlay" role="status" aria-live="assertive">
+    <div class="celebration-card">
+      <p class="celebration-kicker">🎶 Correct Answer 🎶</p>
+      <h2 class="celebration-title" id="celebration-title">Congratulations!</h2>
+      <p class="celebration-sub" id="celebration-sub">You really know your music.</p>
+    </div>
+  </div>
+
+  <!-- Small, discreet staff-only control. Instantly returns the game to
+       the idle screen no matter what state it's currently in. -->
+  <button class="promoter-reset" id="promoter-reset-btn" type="button" title="Staff: reset game" aria-label="Reset game">
+    ⟲
+  </button>
+
+  <main class="stage">
+
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark">●</span>
+        <span class="brand-text">GUESS&nbsp;THE&nbsp;SONG</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="title">Guess The Song</h1>
+      <p class="tagline">Get It Right. Get Rewarded.</p>
+      <p class="subtitle" id="subtitle">One shot. Make it count.</p>
+    </section>
+
+    <!-- ===================== VINYL PLAYER ===================== -->
+    <section class="player" aria-label="Song player">
+
+      <div class="tonearm" id="tonearm" aria-hidden="true">
+        <div class="tonearm-body">
+          <div class="tonearm-head"></div>
+        </div>
+        <div class="tonearm-base"></div>
+      </div>
+
+      <button class="vinyl" id="vinyl-btn" type="button" aria-label="Play a random song">
+        <span class="vinyl-disc" id="vinyl-disc">
+          <span class="vinyl-groove g1"></span>
+          <span class="vinyl-groove g2"></span>
+          <span class="vinyl-groove g3"></span>
+          <span class="vinyl-groove g4"></span>
+          <span class="vinyl-label">
+            <svg viewBox="0 0 24 24" class="vinyl-note" aria-hidden="true">
+              <path fill="currentColor" d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </span>
+        </span>
+        <span class="vinyl-shine"></span>
+      </button>
+
+      <!-- Primary call-to-action. Only active on the idle screen. -->
+      <button class="cta-btn" id="cta-btn" type="button">Spin The Record</button>
+
+      <!-- Visualizer bars, only animate while audio is playing -->
+      <div class="visualizer" id="visualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+    </section>
+
+    <!-- ===================== ANSWER OPTIONS ===================== -->
+    <section class="answers" id="answers" aria-live="polite">
+      <!-- 4 buttons are injected here by script.js -->
+    </section>
+
+    <!-- ===================== WRONG-ANSWER MESSAGE ===================== -->
+    <!-- Simple, elegant, minimally animated — per design spec this state
+         should stay understated (the celebration overlay above is where
+         the excitement lives). -->
+    <div class="result-wrong" id="result-wrong" role="status">
+      <p class="result-wrong-headline">Better luck next time!</p>
+      <p class="result-wrong-sub" id="result-wrong-sub">Thanks for playing.</p>
+    </div>
+
+    <footer class="foot">
+      <p>Turn up the volume 🎧</p>
+    </footer>
+
+  </main>
+
+  <!-- Hidden native audio element that actually plays the uploaded file -->
+  <audio id="song-audio" preload="none"></audio>
+
+  <script src="songs.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Registers the offline cache. Safe no-op if served over file:// or if
+       the browser doesn't support service workers — the game still works
+       normally either way. -->
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {
+          /* offline caching just won't be available — game still runs fine */
+        });
+      });
+    }
+  </script>
+</body>
+</html>
