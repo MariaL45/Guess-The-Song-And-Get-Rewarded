@@ -130,7 +130,6 @@ h1, h2, p { margin: 0; }
 
 /* ---------------------------------------------------------------------- */
 /* Layout shell                                                          */
-/* ---------------------------------------------------------------------- */
 .stage {
   position: relative;
   z-index: 1;
@@ -140,6 +139,7 @@ h1, h2, p { margin: 0; }
   padding: 20px 20px 40px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .top-bar {
@@ -536,8 +536,8 @@ h1, h2, p { margin: 0; }
 /* Footer                                                                */
 /* ---------------------------------------------------------------------- */
 .foot {
-  margin-top: auto;
-  padding-top: 30px;
+  margin-top: 40px;
+  padding-top: 0;
   text-align: center;
 }
 .foot p {
@@ -648,6 +648,30 @@ h1, h2, p { margin: 0; }
 @media (min-width: 720px) {
   .stage { max-width: 680px; padding-top: 28px; }
   .answer-btn { padding: 18px 20px; font-size: 1.02rem; }
+}
+
+@media (min-width: 900px) and (min-height: 1400px) {
+  .stage { max-width: 900px; }
+  .title { font-size: 5.6rem; }
+  .tagline { font-size: 1.5rem; margin-top: 16px; }
+  .subtitle { font-size: 1.7rem; margin-top: 18px; }
+  .brand-text { font-size: 1.3rem; }
+  .brand-mark { font-size: 0.9rem; }
+  .eyebrow { font-size: 1.1rem; }
+  .vinyl-wrap { width: 560px; height: 560px; }
+  .cta-btn { font-size: 1.7rem; padding: 26px 60px; margin-top: 40px; }
+  .tap-hint { font-size: 1.3rem; margin-top: 26px; }
+  .visualizer { height: 34px; margin-top: 22px; }
+  .visualizer span { width: 6px; }
+  .answers { gap: 20px; margin-top: 56px; }
+  .answer-btn { font-size: 1.55rem; padding: 30px 34px; }
+  .answer-btn .letter { width: 42px; height: 42px; font-size: 1.1rem; margin-right: 16px; }
+  .celebration-title { font-size: 6.5rem; }
+  .celebration-sub { font-size: 1.7rem; max-width: 640px; }
+  .celebration-kicker { font-size: 1.2rem; }
+  .result-wrong-headline { font-size: 2rem; }
+  .result-wrong-sub { font-size: 1.3rem; }
+  .foot p { font-size: 1rem; }
 }
 
 /* Respect reduced-motion preferences */
